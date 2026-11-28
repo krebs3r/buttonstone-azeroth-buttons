@@ -28,18 +28,17 @@ The release workflow stops before uploading anything if an ID or a token is miss
 
 ## Every release
 
-1. Write what changed under `## Unreleased` at the top of [CHANGELOG.md](../../CHANGELOG.md) and merge it into `main`. Every release carries a real change.
+1. Write what changed under `## Unreleased` at the top of [CHANGELOG.md](../../CHANGELOG.md) and merge it into `main`. Every release carries a real change. The section is always there: the release script opens a new one after each release.
 2. Install it with `tools/install.ps1` and look at it in the game.
 3. On an up-to-date, clean `main`:
 
    ```powershell
-   .\tools\release.ps1 0.1.1 -DryRun
-   .\tools\release.ps1 0.1.1
+   .\tools\release.ps1 minor -DryRun
+   .\tools\release.ps1 minor
    ```
 
-   The script checks the version, the IDs, the changelog and the tests, dates the section (`## 0.1.1 — 16 November 2026`), commits `Release 0.1.1`, tags and pushes.
+   `patch`, `minor` or `major` counts up from the newest tag (a fix: `patch`, 0.1.1 → 0.1.2; a new feature: `minor`, 0.1.1 → 0.2.0); a version like `0.2.0` can be named instead, if it is newer than every tag. The script checks the version, the IDs, the changelog and the tests, dates the section (`## 0.2.0 — 1 December 2026`), commits `Release 0.2.0`, tags that commit, opens a new empty `## Unreleased` section in a second commit and pushes.
 4. The workflow runs the tests on the tag, cuts the release notes from the newest changelog section and uploads one package with every TOC. Each site reads the client versions from the TOCs. Watch it under [Actions](https://github.com/krebs3r/buttonstone-azeroth-buttons/actions) and check the files on CurseForge and Wago after moderation.
-5. Start a new `## Unreleased` section with the next change.
 
 ## The project page
 
