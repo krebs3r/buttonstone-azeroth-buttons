@@ -21,7 +21,7 @@ Right-click the Buttonstone button, click the gear in the panel, or type `/bst`:
 
 - attach the button to the minimap, or place it freely;
 - on Retail and WoW: Forever, show Buttonstone in Blizzard's addon list by the minimap clock;
-- columns, direction, size, uniform slots, header, closing when the mouse leaves;
+- columns, direction, size, uniform slots, header, closing when the mouse leaves, opening when the mouse rests on the button;
 - every gathered button with a checkbox.
 
 `/bst help` lists the commands: `list`, `detach`, `attach`, `reset`, `version`.
@@ -45,7 +45,7 @@ Buttonstone sammelt die Minimap-Buttons deiner anderen Addons in einem einzigen 
 
 - **Sammelt** alle LibDBIcon-Buttons, auch später erstellte, und die eigenen Buttons anderer Addons. Blizzards eigene Buttons, Karten-Pins und geschützte Frames bleiben, wo sie sind.
 - **Ein Button am Minimap-Rand**, daran entlang verschiebbar, oder gelöst und frei platzierbar.
-- **Ein aufgeräumtes Panel**, alphabetisch sortiert. Es klappt dorthin auf, wo mehr Platz ist, und schließt, sobald die Maus es verlässt, oder mit Escape.
+- **Ein aufgeräumtes Panel**, alphabetisch sortiert. Es klappt dorthin auf, wo mehr Platz ist, und schließt, sobald die Maus es verlässt, oder mit Escape. Auf Wunsch öffnet es sich schon, wenn die Maus auf dem Buttonstone-Button ruht.
 - **Einheitliche Slots** im Look deines Clients, abschaltbar.
 - **Buttons zurückgeben:** In den Optionen abhaken, und der Button kehrt sofort an seinen Platz zurück, ohne `/reload`.
 

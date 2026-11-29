@@ -15,6 +15,7 @@ Buttonstone gathers the minimap buttons of other addons into one button on the m
 | Addon compartment | Not touched in 0.1. Buttonstone lists itself there on Retail and Forever to open its options. Showing compartment entries in the panel is a later release |
 | Panel | A grid in the client's look; columns and opening direction can be set |
 | Closing | Closes shortly after the mouse leaves panel and main button; setting: stay open until clicked. Escape closes it |
+| Opening | On a click; setting (0.2.0, off by default): when the mouse rests on the main button for 0.2 s. Then no tooltip, a click right after keeps the panel open; in combat only a click opens it, with the tooltip |
 | Button look | Uniform slots in the client's look (round borders hidden, icon in a slot); can be switched off; buttons whose structure is unknown keep their own look |
 | Order | Alphabetical in 0.1; manual order by dragging is a later release |
 | Excluding | One checkbox per button in the options; takes effect at once and is undone without `/reload` (Buttonstone keeps each button's original parent, points, scale and strata) |
@@ -86,4 +87,4 @@ One-time setup by the author, done on 16 November 2026: the CurseForge and Wago 
 
 ## Roadmap after 0.1
 
-Small releases, each with a real change: Blizzard's own buttons, one by one; manual order by dragging; compartment entries in the panel; highlighting newly found buttons; more languages; profiles.
+Small releases, each with a real change. **0.2.0, built on 29 November 2026:** the panel opens when the mouse rests on the main button (a setting, off by default), chosen over the roadmap items below as the smallest change every client notices; checked in the Lua stand-in on seven client variants and **accepted in the game** by the author the same day. Next: Blizzard's own buttons, one by one; manual order by dragging; compartment entries in the panel; highlighting newly found buttons; more languages; profiles.

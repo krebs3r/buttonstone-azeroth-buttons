@@ -17,6 +17,9 @@ ns.Launcher = Launcher
 local SIZE = 31
 -- How far beyond the minimap's edge the button's centre sits: LibDBIcon's default.
 local RIM = 5
+-- How long the mouse rests on the button before the panel opens by itself
+-- (with that setting on); a mouse only crossing the minimap opens nothing.
+local HOVER_DELAY = 0.2
 
 function Launcher.RimOffset(angle)
 	local a = math.rad(angle)
@@ -55,6 +58,44 @@ local function hideTooltip()
 	end
 end
 
+--[[ Opening on mouseover
+With the setting on, resting the mouse on the button opens the panel; the
+panel's own auto-close shuts it again. Not in combat: there the button opens
+on a click only and shows its tooltip, as it does with the setting off. Each
+enter, leave, click and drag counts up hoverToken, so a timer from an earlier
+visit, or one a click has already answered, opens nothing.
+--]]
+local function opensOnHover()
+	return ns.db.panel.openOnHover and not C.InCombat()
+end
+
+local function onEnter(button, motion)
+	button.hoverToken = (button.hoverToken or 0) + 1
+	-- motion is false when the button appears under a still mouse (a frame over
+	-- it closed, a loading screen ended): only a mouse moved onto it opens the panel.
+	if motion == false or not opensOnHover() then
+		showTooltip(button)
+		return
+	end
+	-- No tooltip: the panel opens where it would sit.
+	local token = button.hoverToken
+	C.After(HOVER_DELAY, function()
+		local panel = ns.Bundle.frame
+		if button.hoverToken ~= token or not panel or panel:IsShown()
+			or not button:IsMouseOver() or not opensOnHover() then
+			return
+		end
+		button.hoverOpened = true
+		ns.Bundle:Open()
+	end)
+end
+
+local function onLeave(button)
+	button.hoverToken = (button.hoverToken or 0) + 1
+	button.hoverOpened = nil
+	hideTooltip()
+end
+
 function Launcher:Init()
 	local button = CreateFrame('Button', 'ButtonstoneLauncher', Minimap)
 	self.button = button
@@ -84,8 +125,8 @@ function Launcher:Init()
 
 	button:RegisterForClicks('LeftButtonUp', 'RightButtonUp')
 	button:RegisterForDrag('LeftButton')
-	button:SetScript('OnEnter', showTooltip)
-	button:SetScript('OnLeave', hideTooltip)
+	button:SetScript('OnEnter', onEnter)
+	button:SetScript('OnLeave', onLeave)
 	button:SetScript('OnMouseDown', function(frame)
 		frame.icon:SetVertexColor(0.75, 0.75, 0.75)
 	end)
@@ -93,13 +134,18 @@ function Launcher:Init()
 		frame.icon:SetVertexColor(1, 1, 1)
 	end)
 	button:SetScript('OnClick', function(frame, mouse)
+		frame.hoverToken = (frame.hoverToken or 0) + 1
 		if frame.suppressUntil and C.Now() < frame.suppressUntil then
 			return
 		end
 		hideTooltip()
 		if mouse == 'RightButton' then
 			ns.ShowOptions()
+		elseif frame.hoverOpened and ns.Bundle.frame:IsShown() then
+			-- The click that often follows out of habit keeps open what resting the mouse opened.
+			frame.hoverOpened = nil
 		else
+			frame.hoverOpened = nil
 			ns.Bundle:Toggle()
 		end
 	end)
@@ -160,6 +206,8 @@ end
 function Launcher:StartDrag()
 	local button = self.button
 	button.dragging = true
+	button.hoverToken = (button.hoverToken or 0) + 1
+	button.hoverOpened = nil
 	hideTooltip()
 	if ns.db.launcher.attached then
 		button:SetScript('OnUpdate', followCursor)

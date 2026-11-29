@@ -499,6 +499,144 @@ equal(GameTooltip._lines[2], ns.L.TIP_CLICK, 'tooltip click line')
 equal(GameTooltip._lines[3], ns.L.TIP_RIGHT, 'tooltip right-click line')
 equal(GameTooltip._lines[4], ns.L.TIP_DRAG, 'tooltip drag line')
 
+--[[ Opening on mouseover ]]
+Mock.holdTimers = true
+Mock.hover = launcher
+Mock.run(launcher, 'OnLeave')
+check(not GameTooltip:IsShown(), 'leaving hides the tooltip')
+Mock.run(launcher, 'OnEnter')
+equal(#Mock.timers, 0, 'setting off: resting the mouse starts nothing')
+Mock.run(launcher, 'OnLeave')
+
+ns.db.panel.openOnHover = true
+Mock.run(launcher, 'OnEnter')
+check(not panel:IsShown(), 'not at once')
+equal(Mock.timers[1].seconds, 0.2, 'but after the mouse has rested 0.2 s')
+check(not GameTooltip:IsShown(), 'no tooltip where the panel opens')
+Mock.runTimers()
+check(panel:IsShown(), 'opens once the mouse has rested on the button')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(panel:IsShown(), 'the click that follows keeps it open')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(not panel:IsShown(), 'a second click closes it')
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+Mock.hover = nil
+Mock.run(launcher, 'OnLeave')
+Mock.runTimers()
+check(not panel:IsShown(), 'a mouse only crossing the button opens nothing')
+
+Mock.hover = launcher
+Mock.run(launcher, 'OnEnter')
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+equal(#Mock.timers, 2, 'one timer per visit')
+table.remove(Mock.timers, 1).callback()
+check(not panel:IsShown(), "an earlier visit's timer opens nothing")
+Mock.runTimers()
+check(panel:IsShown(), 'the latest visit opens it')
+panel:Hide() -- as Escape does
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(panel:IsShown(), 'after Escape, a click on the button opens it again')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(not panel:IsShown(), 'and the next click closes it')
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+Mock.runTimers()
+Mock.hover = panel
+Mock.run(launcher, 'OnLeave')
+Mock.hover = launcher
+Mock.run(launcher, 'OnEnter')
+Mock.runTimers()
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(not panel:IsShown(), 'back on the button from the panel, a click closes it')
+
+Mock.run(launcher, 'OnClick', 'LeftButton')
+Mock.hover = panel
+Mock.run(launcher, 'OnLeave')
+Mock.hover = launcher
+Mock.run(launcher, 'OnEnter')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(not panel:IsShown(), 'a quick click to close it, before the delay is up')
+Mock.runTimers()
+check(not panel:IsShown(), 'stays closed when the delay is up')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(panel:IsShown(), 'and the next click opens it')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+Mock.runTimers()
+check(not panel:IsShown(), 'a double-click before the delay is up leaves it closed')
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter', false)
+equal(#Mock.timers, 0, 'a button that appears under a still mouse opens nothing')
+equal(GameTooltip._owner, launcher, 'and shows its tooltip')
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+Mock.runTimers()
+Mock.hover = nil
+Mock.run(launcher, 'OnLeave')
+Mock.run(panel, 'OnUpdate', 0.7)
+check(not panel:IsShown(), 'auto-close shuts it after the mouse left')
+
+Mock.hover = launcher
+Mock.combat = true
+Mock.run(launcher, 'OnEnter')
+equal(#Mock.timers, 0, 'in combat resting the mouse starts nothing')
+equal(GameTooltip._owner, launcher, 'and the tooltip shows, as with the setting off')
+check(GameTooltip:IsShown(), 'tooltip shown in combat')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(panel:IsShown(), 'a click still opens it in combat')
+Mock.run(launcher, 'OnClick', 'LeftButton')
+Mock.combat = false
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+Mock.combat = true
+Mock.runTimers()
+check(not panel:IsShown(), 'combat starting during the delay opens nothing')
+Mock.combat = false
+
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+ns.Launcher:StartDrag()
+Mock.runTimers()
+check(not panel:IsShown(), 'dragging the button during the delay opens nothing')
+ns.Launcher:StopDrag()
+Mock.run(launcher, 'OnLeave')
+Mock.run(launcher, 'OnEnter')
+ns.Launcher:StartDrag()
+ns.Launcher:StopDrag()
+Mock.runTimers()
+check(not panel:IsShown(), 'nor does a drag that ended before the delay was up')
+Mock.run(launcher, 'OnLeave')
+Mock.time = 102
+
+Mock.run(launcher, 'OnEnter')
+Mock.runTimers()
+ns.Launcher:StartDrag()
+ns.Launcher:StopDrag()
+Mock.time = 103
+Mock.run(launcher, 'OnClick', 'LeftButton')
+check(not panel:IsShown(), 'after dragging a hover-opened panel along, a click closes it')
+Mock.run(launcher, 'OnLeave')
+
+Mock.run(launcher, 'OnEnter')
+Mock.hover = nil -- the button moved away under a still mouse, without an OnLeave
+Mock.runTimers()
+check(not panel:IsShown(), 'a mouse no longer over the button when the delay is up opens nothing')
+Mock.run(launcher, 'OnLeave')
+
+ns.db.panel.openOnHover = false
+Mock.holdTimers = false
+Mock.hover = nil
+
 --[[ Detached ]]
 SlashCmdList.BUTTONSTONE('detach')
 equal(launcher:GetParent(), UIParent, 'detached onto the screen')

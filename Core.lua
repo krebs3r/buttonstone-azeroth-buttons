@@ -19,6 +19,7 @@ ns.defaults = {
 		uniform = true,
 		header = true,
 		autoClose = true,
+		openOnHover = false,
 	},
 	compartment = true,
 	excluded = {},

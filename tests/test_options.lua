@@ -193,6 +193,17 @@ click(c.autoClose)
 equal(ns.db.panel.autoClose, false, 'auto-close off')
 click(c.autoClose)
 equal(ns.db.panel.autoClose, true, 'auto-close on')
+equal(c.openOnHover:GetChecked(), false, 'opening on mouseover shown off')
+equal(c.openOnHover.label:GetText(), L.OPEN_ON_HOVER, 'opening on mouseover labelled')
+click(c.openOnHover)
+equal(ns.db.panel.openOnHover, true, 'opening on mouseover on')
+click(c.openOnHover)
+equal(ns.db.panel.openOnHover, false, 'and off again')
+ns.db.panel.openOnHover = true
+ns.Options:Refresh()
+equal(c.openOnHover:GetChecked(), true, 'the box follows the setting')
+ns.db.panel.openOnHover = false
+ns.Options:Refresh()
 
 --[[ The list of buttons ]]
 local entries = ns.Options.entries
@@ -274,6 +285,17 @@ equal(rows[1].entry, entries[4], 'the scroll bar scrolls the list')
 Mock.run(list, 'OnMouseWheel', 20)
 equal(rows[1].entry, entries[1], 'and not past the top')
 check(rows[1]:GetWidth() < list:GetWidth(), 'rows make room for the bar')
+
+-- A large UI scale leaves less room than twelve rows need.
+local screen = UIParent:GetHeight()
+UIParent:SetHeight(ns.Options.listTop + 10 * 22 + 52 + ns.Options.inset - 2 + 5)
+ns.Options:Refresh()
+equal(list:GetHeight(), 10 * 22, 'on a short screen the list stops earlier')
+check(options:GetHeight() <= UIParent:GetHeight(), 'so the window fits on the screen')
+equal(select(2, list.bar:GetMinMaxValues()), #entries - 10, 'and the rest scrolls')
+UIParent:SetHeight(screen)
+ns.Options:Refresh()
+equal(list:GetHeight(), 12 * 22, 'twelve again where they fit')
 for i = 1, 6 do
 	ns.db.excluded['Gone' .. i .. 'MinimapButton'] = nil
 end
