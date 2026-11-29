@@ -13,7 +13,7 @@ Buttonstone gathers the minimap buttons of your other addons into one button on 
 ## What it does
 
 - One button on the minimap rim, dragged along it, or detached and placed anywhere.
-- A panel with a grid of the gathered buttons, sorted by name, opening towards the side with more room and closing when the mouse leaves.
+- A panel with a grid of the gathered buttons, sorted by name, opening towards the side with more room and closing when the mouse leaves; if you like, it opens when the mouse rests on the button, no click needed.
 - Uniform slots in the client's look, so every addon's button matches; can be switched off.
 - Every LibDBIcon button and the buttons addons make themselves; Blizzard's own buttons, map pins and protected frames stay where they are.
 - An options window (`/bst`, right-click, or the panel's gear) with every setting and a checkbox for each button; a button you untick goes back to its own place at once, without `/reload`.

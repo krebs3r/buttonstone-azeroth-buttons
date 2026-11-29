@@ -13,6 +13,8 @@ Mock = {
 	cursor = { 0, 0 },
 	shape = 'ROUND',
 	hover = nil,
+	holdTimers = false,
+	timers = {},
 	printed = {},
 	frames = {},
 	metadata = { Version = '@project-version@' },
@@ -66,11 +68,24 @@ C_AddOns = {
 	end,
 }
 
+-- Timers fire at once, unless a test holds them (Mock.holdTimers) to fire them with Mock.runTimers.
 C_Timer = {
-	After = function(_, callback)
-		callback()
+	After = function(seconds, callback)
+		if Mock.holdTimers then
+			table.insert(Mock.timers, { seconds = seconds, callback = callback })
+		else
+			callback()
+		end
 	end,
 }
+
+function Mock.runTimers()
+	local due = Mock.timers
+	Mock.timers = {}
+	for _, timer in ipairs(due) do
+		timer.callback()
+	end
+end
 
 function InCombatLockdown()
 	return Mock.combat

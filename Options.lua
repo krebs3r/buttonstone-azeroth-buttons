@@ -392,12 +392,19 @@ function Options:BuildList(x, y, width)
 	return y
 end
 
+-- Twelve rows, or fewer where the window would run off the screen (a large UI scale).
+function Options:ListLimit()
+	local room = UIParent:GetHeight() - (self.listTop + BELOW_LIST + self.inset - 2)
+	return math.max(4, math.min(LIST_MAX, math.floor(room / LIST_ROW)))
+end
+
 function Options:RenderList()
 	local box = self.list
 	local entries = self.entries or {}
-	local scrolling = #entries > LIST_MAX
-	local visible = math.min(#entries, LIST_MAX)
-	box.offset = scrolling and math.max(0, math.min(box.offset, #entries - LIST_MAX)) or 0
+	local limit = self:ListLimit()
+	local scrolling = #entries > limit
+	local visible = math.min(#entries, limit)
+	box.offset = scrolling and math.max(0, math.min(box.offset, #entries - limit)) or 0
 	box:SetHeight(math.max(visible, 1) * LIST_ROW)
 	local rowWidth = box:GetWidth() - ((scrolling and box.bar) and 22 or 0)
 	for i, row in ipairs(box.rows) do
@@ -425,7 +432,7 @@ function Options:RenderList()
 	if box.bar then
 		self.rendering = true
 		box.bar:SetShown(scrolling)
-		box.bar:SetMinMaxValues(0, math.max(0, #entries - LIST_MAX))
+		box.bar:SetMinMaxValues(0, math.max(0, #entries - limit))
 		box.bar:SetValue(box.offset)
 		self.rendering = false
 	end
@@ -622,6 +629,10 @@ function Options:Build()
 	c.autoClose = checkbox(frame, x, y, L.AUTOCLOSE, function(on)
 		ns.db.panel.autoClose = on
 	end)
+	y = y + ROW
+	c.openOnHover = checkbox(frame, x, y, L.OPEN_ON_HOVER, function(on)
+		ns.db.panel.openOnHover = on
+	end)
 	y = y + ROW + 6
 
 	c.buttons = section(L.SEC_BUTTONS:format(0))
@@ -671,6 +682,7 @@ function Options:Refresh()
 	c.uniform:SetChecked(db.panel.uniform)
 	c.header:SetChecked(db.panel.header)
 	c.autoClose:SetChecked(db.panel.autoClose)
+	c.openOnHover:SetChecked(db.panel.openOnHover)
 
 	self.entries = ns.Collector:Entries()
 	local found = 0
