@@ -78,8 +78,8 @@ No embedded libraries: LibDBIcon is found at runtime through LibStub if another 
 
 ## Release workflow
 
-1. Add a section to `CHANGELOG.md`.
-2. `tools/release.ps1 0.1.1` checks a clean tree, the changelog section and the tests, then tags and pushes.
+1. Write the change under `## Unreleased` in `CHANGELOG.md`, which always opens with that section.
+2. `tools/release.ps1 minor` (or `patch`, `major`, or a version like `0.2.0`) counts up from the newest tag, checks a clean tree, the changelog section and the tests, then tags, opens the next `## Unreleased` section and pushes.
 3. The release workflow runs BigWigsMods/packager: GitHub release, CurseForge and Wago, game versions from the TOCs, notes from the newest changelog section. A missing token stops the run before anything is uploaded (taken from Umbra).
 
 One-time setup by the author, done on 16 November 2026: the CurseForge and Wago projects (IDs in the TOCs), `CF_API_KEY` and `WAGO_API_TOKEN` as repository secrets.
