@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 0.2.0 — 29 November 2026
 
 - The panel can open on its own when the mouse rests on the Buttonstone button, no click needed: "Open when the mouse rests on the button" in the options, under Panel (off by default). A click right after it keeps the panel open, a second one closes it. In combat the button opens on a click only and shows its tooltip, as before.
