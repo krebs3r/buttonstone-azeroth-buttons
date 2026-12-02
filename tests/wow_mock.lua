@@ -7,7 +7,7 @@ WOW_PROJECT_ID, Mock.interface and Mock.locale before the addon's files load
 --]]
 Mock = {
 	locale = 'enUS',
-	interface = 120105,
+	interface = 120107,
 	combat = false,
 	time = 0,
 	cursor = { 0, 0 },
