@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 0.2.1 — 2 December 2026
 
 - Updated for patch 12.1.7, *Echoes of the Worldcore*: gathering the buttons and Buttonstone's entry in the Addons menu are checked against Blizzard's reworked minimap. Regions still on 12.1.5 keep loading it as before.
