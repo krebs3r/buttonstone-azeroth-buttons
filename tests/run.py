@@ -19,7 +19,7 @@ RUNS = [
 
 # name, WOW_PROJECT_ID, defines WOW_PROJECT_CAMELOT, interface, locale, has the Addons menu, look, client art
 CLIENTS = [
-    ("Retail", 1, False, 120105, "deDE", True, "retail", True),
+    ("Retail", 1, False, 120107, "deDE", True, "retail", True),
     ("Mists of Pandaria Classic", 19, False, 50504, "enUS", False, "classic", True),
     ("TBC Anniversary", 5, False, 20506, "deDE", False, "classic", True),
     ("Classic Era", 2, False, 11509, "enUS", False, "classic", True),

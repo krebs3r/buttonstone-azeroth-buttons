@@ -45,7 +45,7 @@ The look follows the client; there is no switch, as in Hourstone and Soundstone 
 
 | Client | Interface | Look |
 | --- | --- | --- |
-| Retail / Midnight | 120105 | Retail sprites (Soundstone's `RetailPanel`, gold) |
+| Retail / Midnight | 120105, 120107 | Retail sprites (Soundstone's `RetailPanel`, gold) |
 | Mists of Pandaria Classic | 50504 | Classic sprites (`ClassicPanel`, iron and stone) |
 | TBC Classic Anniversary | 20506 | Classic sprites |
 | Classic Era | 11509 | Classic sprites |
